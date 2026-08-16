@@ -1,0 +1,1314 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>ইতালিয়ান ভাষা শিখুন - Italian Learning App</title>
+    <!-- Google Fonts & FontAwesome Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* ==========================================
+           CSS STYLING & DESIGN SYSTEM
+           ========================================== */
+        :root {
+            --primary: #008751;
+            --primary-dark: #006038;
+            --primary-light: #e6f4ed;
+            --secondary: #ce2b37;
+            --accent: #f4f5f7;
+            --bg-color: #f8f9fa;
+            --card-bg: #ffffff;
+            --text-main: #2d3748;
+            --text-muted: #718096;
+            --border-color: #e2e8f0;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+            --radius: 16px;
+            --transition: all 0.3s ease;
+        }
+
+        .dark-mode {
+            --primary: #00a862;
+            --primary-dark: #008751;
+            --primary-light: #1a3326;
+            --secondary: #e53e3e;
+            --accent: #2d3748;
+            --bg-color: #121824;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border-color: #334155;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.2);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Hind Siliguri', 'Poppins', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-size: 16px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Mobile App Container Simulation for HopWeb */
+        #app-container {
+            width: 100%;
+            max-width: 480px;
+            height: 100vh;
+            max-height: 900px;
+            background-color: var(--bg-color);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        @media (min-width: 481px) {
+            #app-container {
+                border-radius: 24px;
+                border: 8px solid #2d3748;
+                height: 85vh;
+            }
+        }
+
+        /* Header Styles */
+        .app-header {
+            background: var(--card-bg);
+            padding: 16px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border-color);
+            z-index: 10;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 20px;
+        }
+
+        .logo-title h1 {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text-main);
+            line-height: 1.2;
+        }
+
+        .logo-title p {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 12px;
+        }
+
+        .icon-btn {
+            background: var(--accent);
+            border: none;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-main);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .icon-btn:active {
+            transform: scale(0.92);
+        }
+
+        /* Main Content Scroll Area */
+        .app-body {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+            padding-bottom: 90px;
+            scroll-behavior: smooth;
+        }
+
+        .app-body::-webkit-scrollbar {
+            display: none;
+        }
+
+        /* Views / Screens */
+        .view-section {
+            display: none;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+
+        .view-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Cards & Components */
+        .card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 20px;
+            margin-bottom: 16px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+        }
+
+        .welcome-card {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .welcome-card h2 {
+            font-size: 22px;
+            margin-bottom: 6px;
+        }
+
+        .welcome-card p {
+            font-size: 14px;
+            opacity: 0.9;
+            margin-bottom: 16px;
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .stat-card {
+            background: var(--card-bg);
+            padding: 14px;
+            border-radius: var(--radius);
+            border: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .stat-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 12px;
+            background: var(--primary-light);
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+
+        .stat-info h4 {
+            font-size: 13px;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .stat-info p {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        /* Continue Learning Banner */
+        .continue-banner {
+            background: var(--card-bg);
+            border-left: 5px solid var(--primary);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .continue-banner:active {
+            transform: scale(0.98);
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* Level Cards */
+        .level-card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 16px;
+            margin-bottom: 12px;
+            border: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .level-card.locked {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .level-card:not(.locked):active {
+            transform: scale(0.98);
+        }
+
+        .level-left {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .level-badge {
+            width: 50px;
+            height: 50px;
+            border-radius: 14px;
+            background: var(--primary-light);
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 18px;
+        }
+
+        .level-card.locked .level-badge {
+            background: var(--accent);
+            color: var(--text-muted);
+        }
+
+        .level-details h3 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 2px;
+        }
+
+        .level-details p {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .level-status {
+            font-size: 18px;
+        }
+
+        /* Bottom Navigation */
+        .bottom-nav {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: var(--card-bg);
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-around;
+            padding: 10px 0;
+            z-index: 100;
+            box-shadow: 0 -4px 10px rgba(0,0,0,0.03);
+        }
+
+        .nav-item {
+            background: none;
+            border: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: var(--transition);
+            flex: 1;
+        }
+
+        .nav-item i {
+            font-size: 20px;
+        }
+
+        .nav-item span {
+            font-size: 11px;
+            font-weight: 500;
+        }
+
+        .nav-item.active {
+            color: var(--primary);
+        }
+
+        /* Buttons & Controls */
+        .btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 15px;
+            cursor: pointer;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: var(--transition);
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        /* Lesson Item Screen */
+        .lesson-item-card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 20px;
+            margin-bottom: 16px;
+            border: 1px solid var(--border-color);
+            position: relative;
+        }
+
+        .lesson-header-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 12px;
+        }
+
+        .italian-word {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .audio-btn {
+            background: var(--primary-light);
+            color: var(--primary);
+            border: none;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .audio-btn:active {
+            transform: scale(0.9);
+        }
+
+        .pronunciation-box {
+            background: var(--accent);
+            padding: 10px 14px;
+            border-radius: 10px;
+            margin-bottom: 12px;
+            font-size: 14px;
+        }
+
+        .example-box {
+            border-top: 1px solid var(--border-color);
+            padding-top: 12px;
+            margin-top: 12px;
+        }
+
+        .example-box p {
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        .example-box strong {
+            color: var(--text-main);
+        }
+
+        /* Search Bar */
+        .search-container {
+            position: relative;
+            margin-bottom: 16px;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 14px 16px 14px 45px;
+            border-radius: var(--radius);
+            border: 1px solid var(--border-color);
+            background: var(--card-bg);
+            color: var(--text-main);
+            font-size: 15px;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .search-input:focus {
+            border-color: var(--primary);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            font-size: 18px;
+        }
+
+        /* Quiz UI */
+        .quiz-card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 20px;
+            margin-bottom: 16px;
+            border: 1px solid var(--border-color);
+        }
+
+        .quiz-option {
+            background: var(--accent);
+            padding: 14px 16px;
+            border-radius: 12px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: var(--transition);
+            font-weight: 500;
+        }
+
+        .quiz-option.correct {
+            background: rgba(0, 135, 81, 0.15);
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .quiz-option.wrong {
+            background: rgba(206, 43, 55, 0.15);
+            border-color: var(--secondary);
+            color: var(--secondary);
+        }
+
+        /* Progress Bar */
+        .progress-bar-container {
+            width: 100%;
+            background: var(--border-color);
+            border-radius: 10px;
+            height: 10px;
+            overflow: hidden;
+            margin: 10px 0;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            background: var(--primary);
+            width: 0%;
+            border-radius: 10px;
+            transition: width 0.5s ease;
+        }
+
+        /* Settings Item */
+        .setting-item {
+            background: var(--card-bg);
+            padding: 16px;
+            border-radius: var(--radius);
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid var(--border-color);
+        }
+
+        /* Toggle Switch */
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 50px;
+            height: 26px;
+        }
+
+        .switch input { 
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-color: var(--border-color);
+            transition: .4s;
+            border-radius: 34px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 18px;
+            width: 18px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider {
+            background-color: var(--primary);
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(24px);
+        }
+
+        /* Modal / Overlay */
+        .modal {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal.show {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-content {
+            background: var(--card-bg);
+            width: 90%;
+            max-width: 400px;
+            padding: 24px;
+            border-radius: var(--radius);
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            transform: translateY(20px);
+            transition: transform 0.3s ease;
+        }
+
+        .modal.show .modal-content {
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==========================================
+       APP CONTAINER STRUCTURE
+       ========================================== -->
+    <div id="app-container">
+
+        <!-- App Header -->
+        <header class="app-header">
+            <div class="logo-area">
+                <div class="logo-icon">
+                    <i class="fa-solid fa-language"></i>
+                </div>
+                <div class="logo-title">
+                    <h1>ইতালিয়ান শিখুন</h1>
+                    <p>Italian Learning Book</p>
+                </div>
+            </div>
+            <div class="header-actions">
+                <button class="icon-btn" id="search-toggle-btn" onclick="switchTab('search')">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </button>
+                <button class="icon-btn" onclick="toggleDarkMode()">
+                    <i class="fa-solid fa-moon" id="dark-mode-icon"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Body / Dynamic Views -->
+        <div class="app-body">
+
+            <!-- HOME VIEW -->
+            <section id="view-home" class="view-section active">
+                <div class="card welcome-card">
+                    <h2>স্বাগতম, শিক্ষার্থী! 👋</h2>
+                    <p>ইতালিয়ান ভাষা শেখার আপনার প্রতিদিনের যাত্রা চালিয়ে যান।</p>
+                    <div style="display: flex; gap: 10px;">
+                        <button class="btn" style="background: white; color: var(--primary);" onclick="openLevel(1)">
+                            <i class="fa-solid fa-play"></i> শুরু করুন
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Stats Overview -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fa-solid fa-fire"></i></div>
+                        <div class="stat-info">
+                            <h4>Streak</h4>
+                            <p id="stat-streak">3 দিন</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fa-solid fa-trophy"></i></div>
+                        <div class="stat-info">
+                            <h4>Avg Score</h4>
+                            <p id="stat-score">85%</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Continue Learning Banner -->
+                <div class="card continue-banner" onclick="openLevel(currentAppState.currentLevel)">
+                    <div>
+                        <span style="font-size: 12px; color: var(--primary); font-weight: 700; text-transform: uppercase;">Continue Learning</span>
+                        <h3 id="continue-level-title" style="font-size: 16px; margin-top: 2px;">Level 1 — ইতালিয়ান বর্ণমালা</h3>
+                    </div>
+                    <div class="audio-btn" style="background: var(--primary); color: white;">
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </div>
+                </div>
+
+                <div class="section-title">
+                    <span>সব লেভেলসমূহ (Levels)</span>
+                    <span style="font-size: 13px; color: var(--primary); cursor: pointer;" onclick="switchTab('levels')">সব দেখুন</span>
+                </div>
+
+                <div id="home-levels-list">
+                    <!-- Dynamic Levels Loaded via JS -->
+                </div>
+            </section>
+
+            <!-- LEVELS VIEW -->
+            <section id="view-levels" class="view-section">
+                <div class="section-title">
+                    <span>আপনার লেভেল নির্বাচন করুন</span>
+                </div>
+                <div id="full-levels-list">
+                    <!-- Loaded via JS -->
+                </div>
+            </section>
+
+            <!-- PRACTICE VIEW -->
+            <section id="view-practice" class="view-section">
+                <div class="section-title">
+                    <span>দক্ষতা যাচাই ও প্র্যাকটিস</span>
+                </div>
+                <div class="card" style="cursor: pointer;" onclick="startRandomPractice()">
+                    <div style="display: flex; align-items: center; gap: 16px;">
+                        <div class="stat-icon" style="width: 60px; height: 60px; font-size: 24px;">
+                            <i class="fa-solid fa-brain"></i>
+                        </div>
+                        <div>
+                            <h3 style="margin-bottom: 4px;">র্যান্ডম ভোকাবুলারি কুইজ</h3>
+                            <p style="font-size: 13px; color: var(--text-muted);">ইতালিয়ান থেকে বাংলা শব্দার্থ মিলিয়ে আপনার প্র্যাকটিস ঝালিয়ে নিন।</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card" style="cursor: pointer;" onclick="startAlphabetPractice()">
+                    <div style="display: flex; align-items: center; gap: 16px;">
+                        <div class="stat-icon" style="width: 60px; height: 60px; font-size: 24px;">
+                            <i class="fa-solid fa-font"></i>
+                        </div>
+                        <div>
+                            <h3 style="margin-bottom: 4px;">বর্ণমালা ও উচ্চারণ প্র্যাকটিস</h3>
+                            <p style="font-size: 13px; color: var(--text-muted);">ইতালিয়ান অ্যালফাবেট ও সঠিক উচ্চারণ রিভিশন করুন।</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PROGRESS VIEW -->
+            <section id="view-progress" class="view-section">
+                <div class="section-title">
+                    <span>আপনার শেখার অগ্রগতি</span>
+                </div>
+                <div class="card">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                        <strong>সামগ্রিক অগ্রগতি</strong>
+                        <strong id="progress-percent-text">15%</strong>
+                    </div>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar-fill" id="overall-progress-bar" style="width: 15%;"></div>
+                    </div>
+                    <p style="font-size: 13px; color: var(--text-muted); margin-top: 8px;">১৫টি লেভেলের মধ্যে ২টি লেভেল সম্পন্ন হয়েছে।</p>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fa-solid fa-book-open"></i></div>
+                        <div class="stat-info">
+                            <h4>Completed Lessons</h4>
+                            <p id="stat-completed-lessons">12</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fa-solid fa-star"></i></div>
+                        <div class="stat-info">
+                            <h4>Quiz Score</h4>
+                            <p id="stat-avg-score">80%</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SETTINGS VIEW -->
+            <section id="view-settings" class="view-section">
+                <div class="section-title">
+                    <span>অ্যাপ সেটিংস</span>
+                </div>
+                <div class="setting-item">
+                    <div>
+                        <strong>ডার্ক মোড (Dark Mode)</strong>
+                        <p style="font-size: 12px; color: var(--text-muted);">চোখের আরামের জন্য থিম পরিবর্তন করুন</p>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" id="dark-mode-toggle" onchange="toggleDarkMode()">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                <div class="setting-item">
+                    <div>
+                        <strong>সাউন্ড ইফেক্ট ও অডিও</strong>
+                        <p style="font-size: 12px; color: var(--text-muted);">উচ্চারণ অডিও স্বয়ংক্রিয় চালু রাখুন</p>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" checked>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                <div class="setting-item" style="cursor: pointer;" onclick="resetProgress()">
+                    <div>
+                        <strong style="color: var(--secondary);">প্রোগ্রেস রিসেট করুন</strong>
+                        <p style="font-size: 12px; color: var(--text-muted);">সব শেখার ডেটা মুছে প্রথম থেকে শুরু করুন</p>
+                    </div>
+                    <i class="fa-solid fa-rotate-right" style="color: var(--secondary);"></i>
+                </div>
+                <div class="setting-item">
+                    <div>
+                        <strong>অ্যাপ ভার্সন</strong>
+                        <p style="font-size: 12px; color: var(--text-muted);">HopWeb Production v1.0.0</p>
+                    </div>
+                    <span style="font-size: 13px; font-weight: 600; color: var(--primary);">PRO</span>
+                </div>
+            </section>
+
+            <!-- SEARCH VIEW -->
+            <section id="view-search" class="view-section">
+                <div class="search-container">
+                    <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                    <input type="text" class="search-input" id="search-box" placeholder="শব্দ বা বাংলা অর্থ খুঁজুন (যেমন: Amore, ভালোবাসা)..." oninput="handleSearch(this.value)">
+                </div>
+                <div id="search-results-container">
+                    <p style="text-align: center; color: var(--text-muted); margin-top: 40px;">ইতালিয়ান বা বাংলা লিখে যেকোনো শব্দ খুঁজুন।</p>
+                </div>
+            </section>
+
+            <!-- SUB-SCREEN: LESSON & QUIZ VIEW CONTAINER -->
+            <section id="view-lesson-detail" class="view-section">
+                <button class="btn btn-outline" style="margin-bottom: 16px; width: auto; padding: 6px 14px; font-size: 13px;" onclick="switchTab('levels')">
+                    <i class="fa-solid fa-arrow-left"></i> লেভেলে ফিরে যান
+                </button>
+                <div id="lesson-content-area"></div>
+            </section>
+
+        </div>
+
+        <!-- Bottom Navigation Bar -->
+        <nav class="bottom-nav">
+            <button class="nav-item active" onclick="switchTab('home')" data-tab="home">
+                <i class="fa-solid fa-house"></i>
+                <span>Home</span>
+            </button>
+            <button class="nav-item" onclick="switchTab('levels')" data-tab="levels">
+                <i class="fa-solid fa-book"></i>
+                <span>Levels</span>
+            </button>
+            <button class="nav-item" onclick="switchTab('practice')" data-tab="practice">
+                <i class="fa-solid fa-brain"></i>
+                <span>Practice</span>
+            </button>
+            <button class="nav-item" onclick="switchTab('progress')" data-tab="progress">
+                <i class="fa-solid fa-chart-pie"></i>
+                <span>Progress</span>
+            </button>
+            <button class="nav-item" onclick="switchTab('settings')" data-tab="settings">
+                <i class="fa-solid fa-gear"></i>
+                <span>Settings</span>
+            </button>
+        </nav>
+
+        <!-- Result / Alert Modal -->
+        <div class="modal" id="app-modal">
+            <div class="modal-content">
+                <div id="modal-icon" style="font-size: 48px; color: var(--primary); margin-bottom: 12px;">
+                    <i class="fa-solid fa-circle-check"></i>
+                </div>
+                <h3 id="modal-title" style="margin-bottom: 8px; font-size: 20px;">অভিনন্দন!</h3>
+                <p id="modal-message" style="color: var(--text-muted); font-size: 14px; margin-bottom: 20px;">আপনি সফলভাবে লেভেলটি সম্পন্ন করেছেন।</p>
+                <button class="btn" onclick="closeModal()">ঠিক আছে</button>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ==========================================
+       JAVASCRIPT APP ENGINE & DATA ARCHITECTURE
+       (Prepared for Firebase Firestore & HopWeb Integration)
+       ========================================== -->
+    <script>
+        /* --- 1. DATA STRUCTURE (Firebase Ready) --- */
+        const APP_DATA = {
+            levels: [
+                {
+                    id: 1,
+                    title: "Level 1 — ইতালিয়ান বর্ণমালা",
+                    desc: "Italian Alphabet ও প্রাথমিক উচ্চারণ",
+                    isUnlocked: true,
+                    isCompleted: false,
+                    lessons: [
+                        { letter: "A", pronunciation: "আ", word: "Amore", meaning: "ভালোবাসা", example: "Ho amore per te.", exampleMeaning: "তোমার প্রতি আমার ভালোবাসা আছে।" },
+                        { letter: "B", pronunciation: "বি", word: "Bambino", meaning: "শিশু", example: "Il bambino dorme.", exampleMeaning: "শিশুু ঘুমিয়ে আছে।" },
+                        { letter: "C", pronunciation: "চি", word: "Casa", meaning: "বাড়ি", example: "Questa è la mia casa.", exampleMeaning: "এটি আমার বাড়ি।" },
+                        { letter: "D", pronunciation: "দি", word: "Donna", meaning: "নারী", example: "Una donna gentile.", exampleMeaning: "একজন ভদ্র নারী।" }
+                    ],
+                    quiz: [
+                        { question: "'Amore' শব্দের বাংলা অর্থ কী?", options: ["বাড়ি", "ভালোবাসা", "শিশু", "নারী"], correct: 1 },
+                        { question: "'Bambino' এর সঠিক উচ্চারণ কোনটি?", options: ["বি", "বামবino", "সি", "আ"], correct: 1 }
+                    ]
+                },
+                {
+                    id: 2,
+                    title: "Level 2 — Basic Words",
+                    desc: "দৈনন্দিন জীবনের প্রয়োজনীয় শব্দসমূহ",
+                    isUnlocked: false,
+                    isCompleted: false,
+                    lessons: [
+                        { word: "Acqua", pronunciation: "আককুয়া", meaning: "পানি", example: "Voglio bere acqua.", exampleMeaning: "আমি পানি পান করতে চাই।" },
+                        { word: "Famiglia", pronunciation: "ফামিলিয়া", meaning: "পরিবার", example: "La mia famiglia è grande.", exampleMeaning: "আমার পরিবার বড়।" },
+                        { word: "Amico", pronunciation: "আমিকো", meaning: "বন্ধু", example: "Lui è un buon amico.", exampleMeaning: "সে একজন ভালো বন্ধু।" },
+                        { word: "Lavoro", pronunciation: "লাভোরো", meaning: "কাজ",example: "Vado al lavoro.", exampleMeaning: "আমি কাজে যাচ্ছি।" }
+                    ],
+                    quiz: [
+                        { question: "'Acqua' শব্দের অর্থ কী?", options: ["পানি", "খাবার", "বাড়ি", "কাজ"], correct: 0 },
+                        { question: "'Famiglia' এর বাংলা অর্থ কী?", options: ["বন্ধু", "পরিবার", "মা", "বাবা"], correct: 1 }
+                    ]
+                },
+                {
+                    id: 3,
+                    title: "Level 3 — Greetings & Conversation",
+                    desc: "দৈনন্দিন কথোপকথন ও অভিবাদন",
+                    isUnlocked: false,
+                    isCompleted: false,
+                    lessons: [
+                        { word: "Buongiorno", pronunciation: "বুয়োনজোর্নো", meaning: "শুভ সকাল", example: "Buongiorno, come stai?", exampleMeaning: "শুভ সকাল, কেমন আছো?" },
+                        { word: "Come stai?", pronunciation: "কোমে স্তাই?", meaning: "তুমি কেমন আছো?", example: "Ciao, come stai?", exampleMeaning: "হ্যালো, কেমন আছো?" },
+                        { word: "Grazie", pronunciation: "গ্রাৎসিয়ে", meaning: "ধন্যবাদ", example: "Grazie mille!", exampleMeaning: "অসংখ্য ধন্যবাদ!" }
+                    ],
+                    quiz: [
+                        { question: "'Buongiorno' অর্থ কী?", options: ["শুভ রাত্রি", "শুভ সকাল", "বিদায়", "কেমন আছো?"], correct: 1 }
+                    ]
+                },
+                { id: 4, title: "Level 4 — Numbers (সংখ্যা)", desc: "১ থেকে ১০০ পর্যন্ত সংখ্যা গণনা", isUnlocked: false, isCompleted: false, lessons: [{ word: "Uno, Due, Tre", pronunciation: "উনো, দুয়ে, ট্রে", meaning: "১, ২, ৩", example: "Ho un libro.", exampleMeaning: "আমার একটি বই আছে।" }], quiz: [{ question: "'Uno' মানে কত?", options: ["১", "২", "৩", "১০"], correct: 0 }] },
+                { id: 5, title: "Level 5 — Days & Months", desc: "সপ্তাহের দিন ও মাসের নাম", isUnlocked: false, isCompleted: false, lessons: [{ word: "Lunedì", pronunciation: "লুনেদি", meaning: "সোমবার", example: "Oggi è lunedì.", exampleMeaning: "আজ সোমবার।" }], quiz: [{ question: "'Lunedì' অর্থ কী?", options: ["রবিবার", "সোমবার", "শুক্রবার", "বুধবার"], correct: 1 }] },
+                { id: 6, title: "Level 6 — Family", desc: "পরিবারের বিভিন্ন সদস্য", isUnlocked: false, isCompleted: false, lessons: [], quiz: [] },
+                { id: 7, title: "Level 7 — Food & Restaurant", desc: "খাবার ও রেস্তোরাঁ সম্পর্কিত শব্দ", isUnlocked: false, isCompleted: false, lessons: [], quiz: [] },
+                { id: 8, title: "Level 8 — Shopping", desc: "কেনাকাটা এবং দামদর করা", isUnlocked: false, isCompleted: false, lessons: [], quiz: [] },
+                { id: 9, title: "Level 9 — Travel", desc: "ভ্রমণ ও যাতায়াত", isUnlocked: false, isCompleted: false, lessons: [], quiz: [] },
+                { id: 10, title: "Level 10 — Work", desc: "কর্মক্ষেত্র ও পেশা", isUnlocked: false, isCompleted: false, lessons: [], quiz: [] },
+                { id: 11, title: "Level 11 — Common Conversation", desc: "সাধারণ কথপোকথন অনুশীলন", isUnlocked: false, isCompleted: false, lessons: [], quiz: [] },
+                { id: 12, title: "Level 12 — Italian Grammar", desc: "ইতালিয়ান ব্যাকরণ এর প্রাথমিক ধারণা", isUnlocked: false, isCompleted: false, lessons: [], quiz: [] },
+                { id: 13, title: "Level 13 — Sentence Making", desc: "বাক্য গঠন প্রণালী", isUnlocked: false, isCompleted: false, lessons: [], quiz: [] },
+                { id: 14, title: "Level 14 — Listening Practice", desc: "শ্রবণ এবং বোঝাপড়ার অনুশীলন", isUnlocked: false, isCompleted: false, lessons: [], quiz: [] },
+                { id: 15, title: "Level 15 — Final Italian Test", desc: "চূড়ান্ত মূল্যায়ন পরীক্ষা", isUnlocked: false, isCompleted: false, lessons: [], quiz: [] }
+            ]
+        };
+
+        /* --- 2. LOCAL STATE MANAGEMENT --- */
+        let currentAppState = {
+            currentLevel: 1,
+            streak: 3,
+            completedLessonsCount: 12,
+            avgScore: 85,
+            isDarkMode: false
+        };
+
+        // Load saved progress from localStorage if available
+        function loadSavedState() {
+            const saved = localStorage.getItem('italian_app_state');
+            if (saved) {
+                try {
+                    const parsed = JSON.parse(saved);
+                    currentAppState = parsed.appState || currentAppState;
+                    if (parsed.levels) {
+                        APP_DATA.levels = parsed.levels;
+                    }
+                } catch(e) { console.error(e); }
+            }
+            if (currentAppState.isDarkMode) {
+                document.body.classList.add('dark-mode');
+                document.getElementById('dark-mode-toggle').checked = true;
+                document.getElementById('dark-mode-icon').className = "fa-solid fa-sun";
+            }
+        }
+
+        function saveState() {
+            localStorage.setItem('italian_app_state', JSON.stringify({
+                appState: currentAppState,
+                levels: APP_DATA.levels
+            }));
+        }
+
+        /* --- 3. UI RENDERING & NAVIGATION LOGIC --- */
+        function switchTab(tabId) {
+            document.querySelectorAll('.view-section').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.bottom-nav .nav-item').forEach(el => el.classList.remove('active'));
+
+            if (tabId === 'home') {
+                document.getElementById('view-home').classList.add('active');
+                document.querySelector('[data-tab="home"]').classList.add('active');
+                renderHomeScreen();
+            } else if (tabId === 'levels') {
+                document.getElementById('view-levels').classList.add('active');
+                document.querySelector('[data-tab="levels"]').classList.add('active');
+                renderLevelsScreen();
+            } else if (tabId === 'practice') {
+                document.getElementById('view-practice').classList.add('active');
+                document.querySelector('[data-tab="practice"]').classList.add('active');
+            } else if (tabId === 'progress') {
+                document.getElementById('view-progress').classList.add('active');
+                document.querySelector('[data-tab="progress"]').classList.add('active');
+                updateProgressView();
+            } else if (tabId === 'settings') {
+                document.getElementById('view-settings').classList.add('active');
+                document.querySelector('[data-tab="settings"]').classList.add('active');
+            } else if (tabId === 'search') {
+                document.getElementById('view-search').classList.add('active');
+            }
+        }
+
+        function renderHomeScreen() {
+            document.getElementById('stat-streak').innerText = currentAppState.streak + ' দিন';
+            document.getElementById('stat-score').innerText = currentAppState.avgScore + '%';
+            
+            const currentObj = APP_DATA.levels.find(l => l.id === currentAppState.currentLevel) || APP_DATA.levels[0];
+            document.getElementById('continue-level-title').innerText = currentObj.title;
+
+            const homeList = document.getElementById('home-levels-list');
+            homeList.innerHTML = '';
+            
+            // Render first 3 levels on home
+            APP_DATA.levels.slice(0, 3).forEach(lvl => {
+                homeList.innerHTML += createLevelCardHTML(lvl);
+            });
+        }
+
+        function renderLevelsScreen() {
+            const fullList = document.getElementById('full-levels-list');
+            fullList.innerHTML = '';
+            APP_DATA.levels.forEach(lvl => {
+                fullList.innerHTML += createLevelCardHTML(lvl);
+            });
+        }
+
+        function createLevelCardHTML(lvl) {
+            let statusIcon = '<i class="fa-solid fa-lock"></i>';
+            let cardClass = 'level-card locked';
+            if (lvl.isCompleted) {
+                statusIcon = '<i class="fa-solid fa-circle-check" style="color: var(--primary);"></i>';
+                cardClass = 'level-card';
+            } else if (lvl.isUnlocked) {
+                statusIcon = '<i class="fa-solid fa-arrow-right" style="color: var(--primary);"></i>';
+                cardClass = 'level-card';
+            }
+
+            return `
+                <div class="${cardClass}" onclick="openLevel(${lvl.id})">
+                    <div class="level-left">
+                        <div class="level-badge">${lvl.id}</div>
+                        <div class="level-details">
+                            <h3>${lvl.title}</h3>
+                            <p>${lvl.desc}</p>
+                        </div>
+                    </div>
+                    <div class="level-status">${statusIcon}</div>
+                </div>
+            `;
+        }
+
+        /* --- 4. LESSON & QUIZ INTERACTIVE RUNNER --- */
+        function openLevel(levelId) {
+            const lvl = APP_DATA.levels.find(l => l.id === levelId);
+            if (!lvl || !lvl.isUnlocked) {
+                showModal("লক করা আছে", "আগের লেভেল সম্পূর্ণ করলে এই লেভেল আনলক হবে।", "fa-solid fa-lock", "var(--secondary)");
+                return;
+            }
+
+            currentAppState.currentLevel = levelId;
+            saveState();
+
+            document.querySelectorAll('.view-section').forEach(el => el.classList.remove('active'));
+            document.getElementById('view-lesson-detail').classList.add('active');
+
+            const container = document.getElementById('lesson-content-area');
+            container.innerHTML = `<h2 style="margin-bottom:16px;">${lvl.title}</h2>`;
+
+            if (lvl.lessons && lvl.lessons.length > 0) {
+                container.innerHTML += `<h3 style="font-size:16px; margin-bottom:12px; color:var(--text-muted);">পড়ার বিষয়বস্তু (Lessons)</h3>`;
+                lvl.lessons.forEach((les, idx) => {
+                    container.innerHTML += `
+                        <div class="lesson-item-card">
+                            <div class="lesson-header-row">
+                                <div>
+                                    <div class="italian-word">${les.letter || les.word}</div>
+                                    <p style="font-size:13px; color:var(--text-muted);">অর্থ: <strong>${les.meaning}</strong></p>
+                                </div>
+                                <button class="audio-btn" onclick="playAudio('${les.letter || les.word}')">
+                                    <i class="fa-solid fa-volume-high"></i>
+                                </button>
+                            </div>
+                            <div class="pronunciation-box">
+                                উচ্চারণ: <strong>${les.pronunciation}</strong>
+                            </div>
+                            <div class="example-box">
+                                <p>উদাহরণ: <strong>${les.example}</strong></p>
+                                <p>বাংলা অর্থ: <em>${les.exampleMeaning}</em></p>
+                            </div>
+                        </div>
+                    `;
+                });
+            } else {
+                container.innerHTML += `<div class="card"><p>এই লেভেলের কন্টেন্ট শীঘ্রই যুক্ত করা হবে।</p></div>`;
+            }
+
+            if (lvl.quiz && lvl.quiz.length > 0) {
+                container.innerHTML += `
+                    <button class="btn" style="margin-top: 20px;" onclick="startQuiz(${lvl.id})">
+                        <i class="fa-solid fa-pen-to-square"></i> কুইজ শুরু করুন (Quiz)
+                    </button>
+                `;
+            }
+        }
+
+        /* --- 5. AUDIO TEXT-TO-SPEECH ENGINE --- */
+        function playAudio(text) {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'it-IT';
+                utterance.rate = 0.9;
+                window.speechSynthesis.speak(utterance);
+            } else {
+                showModal("অডিও উপলভ্য নয়", "আপনার ব্রাউজার টেক্সট-টু-স্পিচ সমর্থন করে না।", "fa-solid fa-triangle-exclamation");
+            }
+        }
+
+        /* --- 6. QUIZ SYSTEM --- */
+        function startQuiz(levelId) {
+            const lvl = APP_DATA.levels.find(l => l.id === levelId);
+            if (!lvl || !lvl.quiz) return;
+
+            const container = document.getElementById('lesson-content-area');
+            let currentQIndex = 0;
+            let score = 0;
+
+            function renderQuestion() {
+                if (currentQIndex >= lvl.quiz.length) {
+                    const pass = (score / lvl.quiz.length) >= 0.5;
+                    if (pass) {
+                        lvl.isCompleted = true;
+                        // Unlock next level if available
+                        const nextLvl = APP_DATA.levels.find(l => l.id === levelId + 1);
+                        if (nextLvl) nextLvl.isUnlocked = true;
+                        saveState();
+                    }
+                    container.innerHTML = `
+                        <div class="card" style="text-align: center; padding: 30px;">
+                            <i class="fa-solid fa-trophy" style="font-size: 50px; color: #f59e0b; margin-bottom: 16px;"></i>
+                            <h2>কুইজ সম্পন্ন!</h2>
+                            <p style="font-size: 18px; margin: 10px 0;">আপনার Score: <strong>${score}/${lvl.quiz.length}</strong></p>
+                            <p style="color: var(--text-muted); margin-bottom: 20px;">আপনি সফলভাবে লেভেলটি মূল্যায়ন করেছেন। 🎉</p>
+                            <button class="btn" onclick="switchTab('levels')">লেভেল লিস্টে ফিরে যান</button>
+                        </div>
+                    `;
+                    return;
+                }
+
+                const q = lvl.quiz[currentQIndex];
+                let optionsHTML = '';
+                q.options.forEach((opt, idx) => {
+                    optionsHTML += `<div class="quiz-option" onclick="checkQuizAnswer(${idx}, ${q.correct}, this)">${opt}</div>`;
+                });
+
+                container.innerHTML = `
+                    <div class="quiz-card">
+                        <span style="font-size: 12px; color: var(--primary); font-weight: 700;">QUESTION ${currentQIndex + 1} OF ${lvl.quiz.length}</span>
+                        <h3 style="margin: 10px 0 16px 0; font-size: 18px;">${q.question}</h3>
+                        ${optionsHTML}
+                    </div>
+                `;
+            }
+
+            window.checkQuizAnswer = function(selected, correct, element) {
+                const options = element.parentElement.querySelectorAll('.quiz-option');
+                options.forEach(o => o.style.pointerEvents = 'none');
+
+                if (selected === correct) {
+                    element.classList.add('correct');
+                    score++;
+                } else {
+                    element.classList.add('wrong');
+                    options[correct].classList.add('correct');
+                }
+
+                setTimeout(() => {
+                    currentQIndex++;
+                    renderQuestion();
+                }, 1200);
+            };
+
+            renderQuestion();
+        }
+
+        /* --- 7. SEARCH FUNCTIONALITY --- */
+        function handleSearch(query) {
+            const resultsContainer = document.getElementById('search-results-container');
+            if (!query.trim()) {
+                resultsContainer.innerHTML = `<p style="text-align: center; color: var(--text-muted); margin-top: 40px;">ইতালিয়ান বা বাংলা লিখে যেকোনো শব্দ খুঁজুন।</p>`;
+                return;
+            }
+
+            let matches = [];
+            const qLower = query.toLowerCase();
+
+            APP_DATA.levels.forEach(lvl => {
+                if (lvl.lessons) {
+                    lvl.lessons.forEach(les => {
+                        const wordMatch = (les.word || les.letter || '').toLowerCase().includes(qLower);
+                        const meanMatch = (les.meaning || '').toLowerCase().includes(qLower);
+                        if (wordMatch || meanMatch) {
+                            matches.push(les);
+                        }
+                    });
+                }
+            });
+
+            if (matches.length === 0) {
+                resultsContainer.innerHTML = `<p style="text-align: center; color: var(--text-muted); margin-top: 40px;">কোনো ফলাফল পাওয়া যায়নি।</p>`;
+                return;
+            }
+
+            resultsContainer.innerHTML = `<p style="font-size: 13px; color: var(--text-muted); margin-bottom: 12px;">${matches.length}টি ফলাফল পাওয়া গেছে:</p>`;
+            matches.forEach(les => {
+                resultsContainer.innerHTML += `
+                    <div class="lesson-item-card">
+                        <div class="lesson-header-row">
+                            <div>
+                                <div class="italian-word">${les.word || les.letter}</div>
+                                <p style="font-size:13px; color:var(--text-muted);">অর্থ: <strong>${les.meaning}</strong></p>
+                            </div>
+                            <button class="audio-btn" onclick="playAudio('${les.word || les.letter}')">
+                                <i class="fa-solid fa-volume-high"></i>
+                            </button>
+                        </div>
+                        <div class="pronunciation-box">উচ্চারণ: <strong>${les.pronunciation}</strong></div>
+                    </div>
+                `;
+            });
+        }
+
+        /* --- 8. PRACTICE & UTILITIES --- */
+        function startRandomPractice() {
+            showModal("র্যান্ডম প্র্যাকটিস", "শীঘ্রই নতুন প্র্যাকটিস মডিউল যুক্ত করা হবে।", "fa-solid fa-brain");
+        }
+
+        function startAlphabetPractice() {
+            openLevel(1);
+        }
+
+        function updateProgressView() {
+            const completedCount = APP_DATA.levels.filter(l => l.isCompleted).length;
+            const percent = Math.round((completedCount / APP_DATA.levels.length) * 100);
+            document.getElementById('overall-progress-bar').style.width = percent + '%';
+            document.getElementById('progress-percent-text').innerText = percent + '%';
+            document.getElementById('stat-completed-lessons').innerText = currentAppState.completedLessonsCount;
+            document.getElementById('stat-avg-score').innerText = currentAppState.avgScore + '%';
+        }
+
+        function toggleDarkMode() {
+            currentAppState.isDarkMode = !currentAppState.isDarkMode;
+            document.body.classList.toggle('dark-mode', currentAppState.isDarkMode);
+            document.getElementById('dark-mode-toggle').checked = currentAppState.isDarkMode;
+            document.getElementById('dark-mode-icon').className = currentAppState.isDarkMode ? "fa-solid fa-sun" : "fa-solid fa-moon";
+            saveState();
+        }
+
+        function resetProgress() {
+            if (confirm('আপনি কি আপনার সমস্ত প্রোগ্রেস রিসেট করতে চান?')) {
+                localStorage.removeItem('italian_app_state');
+                location.reload();
+            }
+        }
+
+        function showModal(title, msg, iconClass = "fa-solid fa-circle-check", iconColor = "var(--primary)") {
+            document.getElementById('modal-title').innerText = title;
+            document.getElementById('modal-message').innerText = msg;
+            const iconEl = document.getElementById('modal-icon');
+            iconEl.innerHTML = `<i class="${iconClass}"></i>`;
+            iconEl.style.color = iconColor;
+            document.getElementById('app-modal').classList.add('show');
+        }
+
+        function closeModal() {
+            document.getElementById('app-modal').classList.remove('show');
+        }
+
+        // Initialize App on load
+        window.onload = function() {
+            loadSavedState();
+            renderHomeScreen();
+        };
+    </script>
+</body>
+</html>
